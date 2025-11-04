@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Login";
+    //pantalla de login, fuera de las vistas especificas de cada tabla. Asi se comparte.
+}
+
+<header>
+
+    <h2>Iniciar Sesión</h2>
+
+</header>
+
+<body>
+
+    <form asp-action="Login" asp-controller="Sesion" method="post">
+        <div style="margin-bottom: 10px;">
+            <label style="display: inline-block; width: 150px;">Nombre de Usuario:</label>
+            <input maxlength="262" type="text" name="Nombre" required />
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <label style="display: inline-block; width: 150px;">Contraseña:</label>
+            <input maxlength="500" type="password" name="Contrasena" required />
+        </div>
+
+        <div>
+            <label>Rol</label>
+            <select name="Rol" id="Rol">
+                @*Para publicaciones*@
+                <option value="PublicadorCreador">PublicadorCreador</option>
+                <option value="PublicadorEditor">PublicadorEditor</option>
+                <option value="PublicadorEliminador">PublicadorEliminador</option>
+
+                @*Para publicaciones y administradores de publicaciones*@
+                <option value="AdministradorDePublicacionesCreador">AdministradorDePublicacionesCreador</option>
+                <option value="AdministradorDePublicacionesEditor">AdministradorDePublicacionesEditor</option>
+                <option value="AdministradorDePublicacionesEliminador">AdministradorDePublicacionesEliminador</option>
+
+                @*para publicadores y administrador de publicadores*@
+                <option value="AdministradorDePublicadoresCreador">AdministradorDePublicadoresCreador</option>
+                <option value="AdministradorDePublicadoresEditor">AdministradorDePublicadoresEditor</option>
+                <option value="AdministradorDePublicadoresEliminador">AdministradorDePublicadoresEliminador</option>
+            </select>
+        </div>
+
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Volver al Menu</a>
+        <button class="btn btn-secondary"  type="submit">Ingresar</button>
+
+        @if (ViewBag.Error != null)
+        {
+            <p style="color:red;">@ViewBag.Error</p>
+        }
+    </form>
+
+    <p>¿No tienes una cuenta? <a asp-controller="Sesion" asp-action="Register">Regístrate aquí</a></p>
+
+</body>

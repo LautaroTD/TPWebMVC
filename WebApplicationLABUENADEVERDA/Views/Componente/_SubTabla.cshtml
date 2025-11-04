@@ -1,0 +1,41 @@
+﻿@model WebApplicationLABUENADEVERDA.Models.SubTablaViewModel<ComponenteTable>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Resumen</th>
+            <th>Acción</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (int i = 0; i < Model.RegistrosPagina.Count; i++)
+        {
+            var registro = Model.RegistrosPagina[i];
+            <tr>
+                <td>@registro.Descripcion.Substring(0, Math.Min(30, registro.Descripcion.Length))...</td>
+                <td>
+                    <button class="detalle-btn" data-index="@i">Ver Detalle</button>
+                </td>
+            </tr>
+            <tr class="detalle-fila" data-index="@i" style="display:none;">
+                <td colspan="2">
+                    <strong>Descripción:</strong> @registro.Descripcion <br />
+                    <strong>Precio:</strong> @registro.PrecioComp <br />
+                    <strong>Publicador:</strong> @registro.Publicador
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="paginacion">
+    @if (Model.PaginaActual > 1)
+    {
+        <button class="pag-btn" data-pagina="@(Model.PaginaActual - 1)" data-grupo="@Model.NombreGrupo">‹</button>
+    }
+    <span>Página @Model.PaginaActual de @Model.TotalPaginas</span>
+    @if (Model.PaginaActual < Model.TotalPaginas)
+    {
+        <button class="pag-btn" data-pagina="@(Model.PaginaActual + 1)" data-grupo="@Model.NombreGrupo">›</button>
+    }
+</div>

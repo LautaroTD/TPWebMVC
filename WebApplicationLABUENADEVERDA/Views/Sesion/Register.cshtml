@@ -1,0 +1,47 @@
+﻿@{
+    ViewData["Title"] = "Registrarse";
+    //pantalla de login, fuera de las vistas especificas de cada tabla. Asi se comparte.
+}
+
+<header>
+
+    <h2>Registrarse</h2>
+    <p>Para una total funcionalidad, va a necesitar 3 cuentas, un PublicadorCreador, un PublicadorEditor, y PublicadorEliminador.</p>
+
+</header>
+
+<body>
+    @*tene MUCHISIMA ATENCION con los action, ya la cagaste UNA vez y te costo CAROCARO, PUTO DE MIER*@
+    <form asp-action="Register" asp-controller="Sesion" method="post">
+        <div style="margin-bottom: 10px;">
+            <label style="display: inline-block; width: 150px;">Nombre de Usuario:</label>
+            <input maxlength="262" type="text" name="Nombre" required />
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <label style="display: inline-block; width: 150px;">Contraseña:</label>
+            <input maxlength="500" type="password" name="Contrasena" required />
+        </div>
+
+        <div style="margin-bottom: 10px;">
+            <label style="display: inline-block; width: 150px;">Rol:</label>
+            <select name="Rol" id="Rol">
+                <!-- Para publicaciones -->
+                <option value="PublicadorCreador">PublicadorCreador</option>
+                <option value="PublicadorEditor">PublicadorEditor</option>
+                <option value="PublicadorEliminador">PublicadorEliminador</option>
+            </select>
+        </div>
+
+
+        <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Volver al Menu</a>
+        <button class="btn btn-secondary" type="submit">Registrarse</button>
+
+        @if (ViewBag.Error != null)
+        {
+            <p style="color:red;">@ViewBag.Error</p>
+        }
+    </form>
+
+
+</body>

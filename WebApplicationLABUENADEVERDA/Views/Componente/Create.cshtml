@@ -1,0 +1,137 @@
+﻿@model WebApplicationLABUENADEVERDA.Models.ComponenteTable
+
+@{
+    ViewData["Title"] = "Publicar Componente";
+}
+
+<head>
+
+    Publicar Componente
+
+</head>
+
+<body>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @using (Html.BeginForm("Create", "Componente", FormMethod.Post, new { @id = "formulario" }))
+    {
+        @Html.AntiForgeryToken()
+        // ESTO ES UN FORMULARIO CON BLAZOR O ALGO ASI, ES MAS MODERNO
+
+        <div class="mb3"> 
+
+            @Html.LabelFor(m => m.IdComp)
+            @Html.TextBoxFor(m => m.IdComp, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.IdComp)
+        
+        </div>
+
+        <div class="mb3"> 
+
+            @Html.LabelFor(m => m.NombreComp)
+            @Html.TextBoxFor(m => m.NombreComp, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.NombreComp)
+
+        </div>
+
+        <div class="mb3">
+
+            @Html.LabelFor(m => m.PrecioComp)
+            @Html.TextBoxFor(m => m.PrecioComp, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PrecioComp)
+
+        </div>
+
+        <div class="mb3">
+
+            @Html.LabelFor(m => m.TipoComp)
+            @Html.TextBoxFor(m => m.TipoComp, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.TipoComp)
+
+        </div>
+
+        <div class="mb3">
+
+
+            @Html.LabelFor(m => m.Url)
+            @Html.TextBoxFor(m => m.Url, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Url)
+
+        </div>
+
+        <div class="mb3">
+
+            @Html.LabelFor(m => m.Descripcion)
+            @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Descripcion)
+
+        </div>
+
+        <button type="submit">Publicar producto</button>
+        <a href="@Url.Action("Index", "Cable")" class="btn btn-secondary">Cancelar</a>
+    }
+
+
+    @* ESTO ES UN FORMULARIO HECHO CON HTML PURO
+    <form asp-action="Create" asp-controller="Cable" id="formulario" method="post">
+    
+    <div class="form-group">
+        <label>Id</label>
+            <input asp-for="IdCab" type="text" maxlength="100" class="form-control" />
+            <span asp-validation-for="IdCab" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Nombre</label>
+            <input asp-for="NombreComp" type="text" maxlength="200" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Precio</label>
+            <input asp-for="PrecioComp" type="number" maxlength="50" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Url de origen</label>
+            <input asp-for="Url" type="text" maxlength="500" class="form-control" />
+            <span asp-validation-for="Url" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Descripcion</label>
+            <input asp-for="Descripcion" type="text" maxlength="2000" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Publicador</label>
+            <input asp-for="Publicador" type="text" maxlength="100" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Publicar producto</button>
+
+    <a asp-action="Index" asp-controller="Cable" class="btn btn-secondary">Cancelar</a>
+</form>
+    *@
+
+    @section Scripts {
+        <script>
+            $('#formulario').on('submit', function (e) {
+                if (!$(this).valid()) {
+                    e.preventDefault(); // cancela el envío si no es válido
+                }
+            });
+        </script>
+    }
+
+</body>

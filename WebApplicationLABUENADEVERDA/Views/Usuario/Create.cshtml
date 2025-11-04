@@ -1,0 +1,65 @@
+﻿@model WebApplicationLABUENADEVERDA.Models.UsuarioTable
+
+@{
+    ViewData["Title"] = "Crear Usuario";
+    //pantalla de login, fuera de las vistas especificas de cada tabla. Asi se comparte.
+}
+
+<header>
+
+    <h2>Agregar Usuarios</h2>
+
+</header>
+
+<body>
+    @*tene MUCHISIMA ATENCION con los action, ya la cagaste UNA vez y te costo CAROCARO, PUTO DE MIER*@
+    <form asp-action="Create" asp-controller="Usuario" method="post">
+        <div>
+            <label>Nombre de Usuario:</label>
+            <input maxlength="262" type="text" name="Nombre" required />
+        </div>
+
+        <div>
+            <label>Contraseña:</label>
+            <input maxlength="500" type="password" name="Contrasena" required />
+        </div>
+
+        <div>
+            <label>Rol</label>
+            <select name="Rol" id="Rol">
+                @*Para publicaciones*@
+                <option value="PublicadorCreador">PublicadorCreador</option>
+                <option value="PublicadorEditor">PublicadorEditor</option>
+                <option value="PublicadorEliminador">PublicadorEliminador</option>
+
+                @*Para publicaciones y administradores de publicaciones*@
+                <option value="AdministradorDePublicacionesCreador">AdministradorDePublicacionesCreador</option>
+                <option value="AdministradorDePublicacionesEditor">AdministradorDePublicacionesEditor</option>
+                <option value="AdministradorDePublicacionesEliminador">AdministradorDePublicacionesEliminador</option>
+
+                @*para publicadores y administrador de publicadores*@
+                <option value="AdministradorDePublicadoresCreador">AdministradorDePublicadoresCreador</option>
+                <option value="AdministradorDePublicadoresEditor">AdministradorDePublicadoresEditor</option>
+                <option value="AdministradorDePublicadoresEliminador">AdministradorDePublicadoresEliminador</option>
+            </select>
+        </div>
+
+        <button type="submit">Crear Usuario</button>
+
+        @if (ViewBag.Error != null)
+        {
+            <p style="color:red;">@ViewBag.Error</p>
+        }
+    </form>
+
+    @section Scripts {
+        <script>
+            $('#formulario').on('submit', function (e) {
+                if (!$(this).valid()) {
+                    e.preventDefault(); // cancela el envío si no es válido
+                }
+            });
+        </script>
+    }
+
+</body>

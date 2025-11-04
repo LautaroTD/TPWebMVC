@@ -1,0 +1,97 @@
+﻿@model WebApplicationLABUENADEVERDA.Models.PerifericoTable
+
+@{
+    ViewData["Title"] = "Publicar Periferico";
+}
+
+<head>
+
+Publicar Periferico
+
+</head>
+
+<body>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            </ul>
+        </div>
+    }
+
+    @using (Html.BeginForm("Create", "periferico", FormMethod.Post, new { @id = "formulario" }))
+    {
+        @Html.AntiForgeryToken()
+        // ESTO ES UN FORMULARIO CON BLAZOR O ALGO ASI, ES MAS MODERNO
+
+        <div class="mb3"> 
+
+            @Html.LabelFor(m => m.IdPer)    
+            @Html.TextBoxFor(m => m.IdPer, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.IdPer)
+        
+        </div>
+
+        <div class="mb3"> 
+
+            @Html.LabelFor(m => m.NombrePer)
+            @Html.TextBoxFor(m => m.NombrePer, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.NombrePer)
+
+        </div>
+
+        <div class="mb3">
+
+            @Html.LabelFor(m => m.PrecioPer)
+            @Html.TextBoxFor(m => m.PrecioPer, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.PrecioPer)
+
+        </div>
+
+        <div class="mb3">
+
+            @Html.LabelFor(m => m.TipoPer)
+            @Html.TextBoxFor(m => m.TipoPer, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.TipoPer)
+
+        </div>
+
+        <div class="mb3">
+
+
+            @Html.LabelFor(m => m.Url)
+            @Html.TextBoxFor(m => m.Url, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Url)
+
+        </div>
+
+        <div class="mb3">
+
+            @Html.LabelFor(m => m.Descripcion)
+            @Html.TextBoxFor(m => m.Descripcion, new { @class = "form-control" })
+            @Html.ValidationMessageFor(m => m.Descripcion)
+
+        </div>
+
+        <button type="submit">Publicar producto</button>
+        <a href="@Url.Action("Index", "periferico")" class="btn btn-secondary">Cancelar</a>
+    }
+
+
+
+    @section Scripts {
+        <script>
+            $('#formulario').on('submit', function (e) {
+                if (!$(this).valid()) {
+                    e.preventDefault(); // cancela el envío si no es válido
+                }
+            });
+        </script>
+    }
+
+</body>

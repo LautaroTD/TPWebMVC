@@ -1,0 +1,37 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+//Aqui ira el index de la pagina, donde se veran las listas de cada cosa.   
+
+}
+
+<header>
+
+    <h2>Bienvenido</h2>
+
+</header> @*<Header> y <Head> son distintos*@
+
+
+<body>  
+
+    <div style="width:100%;">
+
+    <a style="width:33%; background-color:lightblue;color:black;" href="@Url.Action("Index", "Cable")" class="btn btn-secondary">Cables</a>
+    <a style="width:33%;background-color:lightgreen;color:black;" href="@Url.Action("Index", "Componente")" class="btn btn-secondary">Componentes</a>
+    <a style="width:33%;background-color:indianred;color:black;" href="@Url.Action("Index", "Periferico")" class="btn btn-secondary">Perifericos</a>
+
+    <a style="width:50%;" href="@Url.Action("Index", "Usuario")" class="btn btn-secondary">Usuarios</astyle>
+
+    <a style="width:50%;" href="@Url.Action("Login", "Sesion")" class="btn btn-secondary">Iniciar Sesion</a>
+        <div style="flex:auto; align-content:center;display: flex; justify-content: center; align-items: center; ">
+
+            <div style="text-align: center;">
+
+            <form asp-controller="Sesion" asp-action="Logout" method="post">
+                <button type="submit">Cerrar Sesión</button>
+            </form>
+            </div>
+            
+        </div>
+    </Div>
+    
+</body>

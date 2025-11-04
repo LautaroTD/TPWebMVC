@@ -1,0 +1,29 @@
+﻿@model UsuarioTable
+<!--Nota: 'model' tiene que ser en MINUSCULA, 'Model' no anda-->
+
+@{
+    //Nota: No puedes declarar variables solo usando el @, necesitas usar el @{}
+
+    string textoDinamico;
+    if (Model.Rol != "PublicadorCreador" && Model.Rol != "PublicadorEditor" && Model.Rol != "PublicadorEliminador")
+    {
+        textoDinamico = "AdministradorDePublicadoresEliminador";
+    }
+    else
+    {
+        textoDinamico = Model.Rol;
+    }
+
+}
+<div class="modal fade" id="modalEliminar-@Model.Id.GetHashCode()" tabindex="-1" role="dialog" aria-labelledby="modalLabel-@Model.Id" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body">
+                Usted no cuenta con el Rol "@textoDinamico", inicie sesion con otra cuenta o contacte a Administracion.
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>

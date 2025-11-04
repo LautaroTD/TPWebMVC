@@ -1,0 +1,55 @@
+﻿@model WebApplicationLABUENADEVERDA.Models.PerifericoTable
+
+@{
+    ViewData["Title"] = "Editar Periferico";
+}
+
+<h1>Editar Periferico</h1>
+
+<form asp-action="Edit" method="post">
+    <div class="form-group">
+        <input asp-for="IdPer" type="hidden" class="form-control" /> <!--importante, sino pones estos hidden, se desaparecen. y luego no te lo lee bien y xdxdxd-->
+    </div>
+
+    <div class="form-group">
+        <label>Nombre</label>
+        <input asp-for="NombrePer" type="text" class="form-control" />
+        <span asp-validation-for="NombrePer" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Precio</label>
+        <input asp-for="PrecioPer" type="number" class="form-control" />
+        <span asp-validation-for="PrecioPer" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Tipo de Periferico</label>
+        <input asp-for="TipoPer" type="text" class="form-control" />
+        <span asp-validation-for="TipoPer" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Url</label>
+        <input asp-for="Url" type="text" class="form-control" />
+        <span asp-validation-for="Url" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Descripcion</label>
+        <input asp-for="Descripcion" type="text" class="form-control" />
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <input asp-for="Publicador" type="hidden" class="form-control" /> <!--Clave, sino pones estos hidden, se desaparecen.-->
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+
+    <a asp-action="Index" asp-controller="Periferico" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

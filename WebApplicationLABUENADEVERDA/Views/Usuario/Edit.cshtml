@@ -1,0 +1,31 @@
+﻿@model WebApplicationLABUENADEVERDA.Models.UsuarioTable
+
+@{
+    ViewData["Title"] = "Editar Usuario";
+}
+
+<h1>Editar Usuario</h1>
+
+<form asp-action="Edit" method="post">
+    <div class="form-group">
+        <input asp-for="Id" type="hidden" class="form-control" /> <!--importante, sino pones estos hidden, se desaparecen. y luego no te lo lee bien y xdxdxd-->
+    </div>
+
+    <div class="form-group">
+        <label>Nombre de Usuario</label>
+        <input asp-for="Nombre" type="text" class="form-control" />
+        <span asp-validation-for="Nombre" class="text-danger"></span>
+    </div>
+
+    <input asp-for="Contrasena" type="hidden" class="form-control" />
+
+    <input asp-for="Rol" type="hidden" class="form-control" />
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+
+    <a asp-action="Index" asp-controller="Usuario" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
